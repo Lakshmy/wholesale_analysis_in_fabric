@@ -280,7 +280,7 @@ Format settings:
 | `sample_data/dim_customer.csv` | Repo | 150K customers |
 | `sample_data/dim_banner_group.csv` | Repo | 50 banner groups |
 | `scripts/generate_data.py` | Repo | Reusable Python script to generate sample CSV data |
-| `Fabric_Pilot_Demo_Documentation.md` | Repo | This document |
+| `README.md` | Repo | This document |
 
 ---
 
