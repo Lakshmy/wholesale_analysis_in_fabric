@@ -1,0 +1,530 @@
+{
+  "name": "Wholesale Pilot Model",
+  "id": "35b8e8cc-a652-4995-b23d-9f28077bdb86",
+  "compatibilityLevel": 1604,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "dim_branch",
+        "lineageTag": "78b7e947-7547-428d-9991-330dc4c4ddf4",
+        "sourceLineageTag": "[dbo].[dim_branch]",
+        "columns": [
+          {
+            "name": "Branch_Number",
+            "dataType": "int64",
+            "sourceColumn": "Branch_Number",
+            "formatString": "0",
+            "lineageTag": "0631de6c-9c47-48b9-b4bc-1c4db37fa514",
+            "sourceLineageTag": "Branch_Number",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Branch_Name",
+            "dataType": "string",
+            "sourceColumn": "Branch_Name",
+            "lineageTag": "cf9fdcea-0351-43d3-a4a7-cbff4baba8c1",
+            "sourceLineageTag": "Branch_Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State",
+            "lineageTag": "38d10f54-ceae-41bd-9bd8-ad6a41b9f805",
+            "sourceLineageTag": "State",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Location_Type",
+            "dataType": "string",
+            "sourceColumn": "Location_Type",
+            "lineageTag": "ad2c6246-8f72-4f2c-8327-19e1cb00d4c5",
+            "sourceLineageTag": "Location_Type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_branch",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_branch",
+              "expressionSource": "DirectLake - wholesale_lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_product",
+        "lineageTag": "d6390d91-9b5b-4eee-a189-6800a867616a",
+        "sourceLineageTag": "[dbo].[dim_product]",
+        "columns": [
+          {
+            "name": "Product_Code",
+            "dataType": "string",
+            "sourceColumn": "Product_Code",
+            "lineageTag": "c6d56d88-1b37-43b8-9f81-0498eed2424f",
+            "sourceLineageTag": "Product_Code",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Product_Description",
+            "dataType": "string",
+            "sourceColumn": "Product_Description",
+            "lineageTag": "77ab8e48-9b47-40d7-9e17-88423420980e",
+            "sourceLineageTag": "Product_Description",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Supplier",
+            "dataType": "string",
+            "sourceColumn": "Supplier",
+            "lineageTag": "f0c5f1a4-d37d-472f-b474-4cc03815c450",
+            "sourceLineageTag": "Supplier",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_product",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_product",
+              "expressionSource": "DirectLake - wholesale_lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_banner_group",
+        "lineageTag": "0a7e4b5f-238c-4444-b243-426d9879a7e3",
+        "sourceLineageTag": "[dbo].[dim_banner_group]",
+        "columns": [
+          {
+            "name": "Banner_Group_ID",
+            "dataType": "string",
+            "sourceColumn": "Banner_Group_ID",
+            "lineageTag": "e8671025-709d-49ab-823b-18f4f99d0306",
+            "sourceLineageTag": "Banner_Group_ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Banner_Group_Name",
+            "dataType": "string",
+            "sourceColumn": "Banner_Group_Name",
+            "lineageTag": "0f0b9de6-a051-4da7-a0c6-8021d387f649",
+            "sourceLineageTag": "Banner_Group_Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Chevron_Flag",
+            "dataType": "boolean",
+            "isHidden": true,
+            "sourceColumn": "Chevron_Flag",
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "lineageTag": "1d71749a-5776-401e-b88c-0dd80eebb039",
+            "sourceLineageTag": "Chevron_Flag",
+            "summarizeBy": "none",
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_banner_group",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_banner_group",
+              "expressionSource": "DirectLake - wholesale_lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_sales",
+        "lineageTag": "79ea0468-10bc-45e2-9460-0d383e169d6e",
+        "sourceLineageTag": "[dbo].[fact_sales]",
+        "columns": [
+          {
+            "name": "Sale_ID",
+            "dataType": "string",
+            "sourceColumn": "Sale_ID",
+            "lineageTag": "b053a9b9-fc36-4a91-9ce7-ba7361be2074",
+            "sourceLineageTag": "Sale_ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Sale_Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Sale_Date",
+            "formatString": "General Date",
+            "lineageTag": "7ab4ca27-690a-4cb3-84d6-5ccc6c5b5a74",
+            "sourceLineageTag": "Sale_Date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Product_Code",
+            "dataType": "string",
+            "sourceColumn": "Product_Code",
+            "lineageTag": "103d83ee-9432-411f-84d7-260adfe92419",
+            "sourceLineageTag": "Product_Code",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Branch_Number",
+            "dataType": "int64",
+            "sourceColumn": "Branch_Number",
+            "formatString": "0",
+            "lineageTag": "a1ef5236-7fc7-4439-8f71-0402054acd6d",
+            "sourceLineageTag": "Branch_Number",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Customer_ID",
+            "dataType": "string",
+            "sourceColumn": "Customer_ID",
+            "lineageTag": "d4cbb35b-0842-4614-9982-cf5c82cb0336",
+            "sourceLineageTag": "Customer_ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Banner_Group_ID",
+            "dataType": "string",
+            "sourceColumn": "Banner_Group_ID",
+            "lineageTag": "fc40cf5d-9102-41be-8ae6-5e9990b95be8",
+            "sourceLineageTag": "Banner_Group_ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Cases_Sold",
+            "dataType": "int64",
+            "sourceColumn": "Cases_Sold",
+            "formatString": "0",
+            "lineageTag": "861a3f64-a040-4bcc-9548-460ca986f1f1",
+            "sourceLineageTag": "Cases_Sold",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_sales",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "fact_sales",
+              "expressionSource": "DirectLake - wholesale_lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Cases",
+            "expression": "SUM(fact_sales[Cases_Sold])",
+            "formatString": "0",
+            "lineageTag": "26e4ed51-3c2e-4aa6-9b2d-3a0ac7a36351",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ]
+          },
+          {
+            "name": "Chevron Cases",
+            "expression": "CALCULATE([Total Cases], dim_banner_group[Chevron_Flag] = TRUE)",
+            "formatString": "0",
+            "lineageTag": "2a4d001f-6500-41e0-aeb3-3620912a0455",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ]
+          },
+          {
+            "name": "Non-Chevron Cases",
+            "expression": "[Total Cases] - [Chevron Cases]",
+            "formatString": "0",
+            "lineageTag": "2daf037c-e47e-4909-9517-3fa02f4cb157",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ]
+          },
+          {
+            "name": "%Non-Chevron",
+            "expression": "DIVIDE([Non-Chevron Cases], [Total Cases], 0)",
+            "lineageTag": "93c85faa-3102-4c3f-9586-20a80d5d772d",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "%Chevron",
+            "expression": "DIVIDE([Chevron Cases], [Total Cases], 0)",
+            "lineageTag": "c5a182e4-853c-4fe8-b62f-b1084e2e0ac4",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "dim_customer",
+        "lineageTag": "6e688f63-5212-46cd-bd64-483ba8e8d920",
+        "sourceLineageTag": "[dbo].[dim_customer]",
+        "columns": [
+          {
+            "name": "Customer_ID",
+            "dataType": "string",
+            "sourceColumn": "Customer_ID",
+            "lineageTag": "eadcf502-7e0f-4f39-80d1-ca3d14b8d836",
+            "sourceLineageTag": "Customer_ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Customer_Name",
+            "dataType": "string",
+            "sourceColumn": "Customer_Name",
+            "lineageTag": "93b27596-6e1a-45c3-a2ff-455739cb46ad",
+            "sourceLineageTag": "Customer_Name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_customer",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_customer",
+              "expressionSource": "DirectLake - wholesale_lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "39eb7de5-8717-8c5b-f286-6b9c1be6d057",
+        "fromTable": "fact_sales",
+        "fromColumn": "Banner_Group_ID",
+        "toTable": "dim_banner_group",
+        "toColumn": "Banner_Group_ID"
+      },
+      {
+        "name": "3c62f34f-20df-f57c-09c1-69bca12b7dda",
+        "fromTable": "fact_sales",
+        "fromColumn": "Branch_Number",
+        "toTable": "dim_branch",
+        "toColumn": "Branch_Number"
+      },
+      {
+        "name": "b9223e90-df2d-d38e-63ea-51daf3d9f26d",
+        "fromTable": "fact_sales",
+        "fromColumn": "Customer_ID",
+        "toTable": "dim_customer",
+        "toColumn": "Customer_ID"
+      },
+      {
+        "name": "01f86de6-6cfe-0020-598b-8d1490779ad4",
+        "fromTable": "fact_sales",
+        "fromColumn": "Product_Code",
+        "toTable": "dim_product",
+        "toColumn": "Product_Code"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DirectLake - wholesale_lakehouse",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = AzureStorage.DataLake(\"https://onelake.dfs.fabric.microsoft.com/d73a0b6c-b109-4e7e-ba1f-c64099c5926f/1b813b9d-58e5-4967-893e-0243904f9782\", [HierarchicalNavigation=true])",
+          "in",
+          "    Source"
+        ],
+        "lineageTag": "9f20606d-5523-41e3-a0ae-4c4186c45691",
+        "annotations": [
+          {
+            "name": "PBI_IncludeFutureArtifacts",
+            "value": "False"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DirectLake - wholesale_lakehouse\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "__LastRPTime",
+        "value": "134187215602421105"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DirectLakeOnOneLakeInWeb\",\"WebModelingEdit\"]"
+      },
+      {
+        "name": "TabularEditor_SerializeOptions",
+        "value": "{\"IgnoreInferredObjects\":true,\"IgnoreInferredProperties\":true,\"IgnoreTimestamps\":true,\"SplitMultilineStrings\":true,\"PrefixFilenames\":false,\"LocalTranslations\":true,\"LocalPerspectives\":true,\"LocalRelationships\":true,\"Levels\":[\"Data Sources\",\"Perspectives\",\"Relationships\",\"Roles\",\"Shared Expressions\",\"Tables\",\"Tables/Calculation Items\",\"Tables/Columns\",\"Tables/Hierarchies\",\"Tables/Measures\",\"Tables/Partitions\",\"Translations\"]}"
+      },
+      {
+        "name": "__TEdtr",
+        "value": "1"
+      }
+    ]
+  }
+}
