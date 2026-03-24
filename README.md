@@ -3,10 +3,10 @@
 ## 1. Background & Objective
 
 ### Business Problem
-An account manager needed to determine whether a range of products (supplier: Becker) are **exclusive to Chevron** or also sold to other customers. This analysis was previously performed using **SAP Analysis Office (AO)** connected to wholesale data.
+An account manager needed to determine whether a range of products from a given supplier is **exclusive to XXX** or also sold to other customers. This analysis was previously performed using **SAP AO** connected to data from SAP BW.
 
 ### Pilot Objective
-Replicate the SAP AO workflow end-to-end in **Microsoft Fabric**, to test how the wholesale dataset can be ingested, modelled, and consumed in Power BI with **no feature loss** — and with the benefit of **Analyze in Excel** for analysts who prefer the Excel-based workflow.
+Replicate the SAP AO workflow end-to-end in **Microsoft Fabric**, to test how the wholesale dataset can be ingested, modelled, and consumed in Power BI along with the  **Analyze in Excel** for analysts who prefer the Excel-based workflow.
 
 ---
 
@@ -15,16 +15,16 @@ Replicate the SAP AO workflow end-to-end in **Microsoft Fabric**, to test how th
 The original workflow (demonstrated by Matt Siddell) followed these steps:
 
 1. **Open a blank Excel workbook** and log into SAP Analysis Office using the wholesale dataset.
-2. **Switch customer context** from IGA (default) to Campbell's.
+2. **Switch customer context** .
 3. **Set time window** to the last 26 weeks for a representative sales estimate.
 4. **Select measure** — Cases Sold only.
 5. **Apply background filter** — paste a list of product codes provided by the account manager.
-6. **Filter by location** — Campbell's Fardell Queensland branches only; exclude CSD (C-Store) locations.
+6. **Filter by location** — select the branch; exclude unwanted locations.
 7. **Arrange dimensions** — Branch Name above Banner Group; use Repeat Members for full context on every row.
-8. **Classify and analyse** — determine what percentage of each product's cases are sold to Chevron vs Non-Chevron.
+8. **Classify and analyse** — determine what percentage of each product's cases are sold to XXX vs YYY.
 9. **Pivot the output** — add Product Code, Product Description, and Branch to a pivot table to produce the final insight.
 
-**Example output:** *"For this product in Belcat, 100% of sales go to Non-Chevron — so it's not exclusive."*
+**Example output:** *"For a certain product in BBB, 100% of sales go to YYY — so it's not exclusive."*
 
 ---
 
@@ -60,7 +60,7 @@ The original workflow (demonstrated by Matt Siddell) followed these steps:
 │  Power BI Report: Product Exclusivity Check             │
 │  • 6 Slicers (Customer, Date, Supplier, Product,       │
 │    State, Location Type)                                │
-│  • 3 Cards (Total Cases, % Chevron, % Non-Chevron)     │
+│  • 3 Cards (Total Cases, % XXX, % YYY)     │
 │  • 1 Matrix Visual (Product × Branch × Banner Group)   │
 ├─────────────────────────────────────────────────────────┤
 │  Analyze in Excel                                       │
